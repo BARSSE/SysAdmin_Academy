@@ -1,6 +1,6 @@
 window.BG=(function(){
 var c=document.getElementById("bg"),x=c.getContext("2d"),W,H,mode="sisr",st={},t=0,bgc="#0b0a1a",cl=["#8b5cf6","#3b82f6","#10b981"];
-var rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+var rm=matchMedia("(prefers-reduced-motion:reduce)").matches||document.documentElement.getAttribute("data-anim")==="off";
 function R(a){return Math.random()*a}
 function setup(){
   x.clearRect(0,0,W,H);bgc=getComputedStyle(document.body).backgroundColor;var i;
