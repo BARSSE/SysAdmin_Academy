@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SysAdmin Academy · Vue d’ensemble</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/common.js"></script>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header>
+  <div class="top">
+    <a href="index.html" aria-label="Accueil"><img class="logo" src="img/logo-texte.png" alt="SysAdmin Academy"></a>
+    <div class="tools"><nav class="nav"><a href="index.html">🏠 Accueil</a><a href="cours.html">📚 Cours</a><a href="exercices.html">🧪 Exercices</a><a href="infos.html">🎓 Infos BTS</a></nav></div>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <div class="bigico" aria-hidden="true">📊</div>
+    <h1>Vue d’ensemble</h1>
+    <p class="sub">Progression générale</p>
+    <div class="row"><a class="btn alt" href="progression.html">← Ma progression</a><button type="button" class="btn" id="vq">🎯 Ajouter un objectif</button></div>
+  </div>
+
+  <section class="on" id="general"><h2><span>📈 Progression générale</span></h2>
+    <div class="v-card v-gen">
+      <div class="v-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#10b981"/></linearGradient></defs><circle class="bgc" cx="60" cy="60" r="52"/><circle class="fgc" id="vrf" cx="60" cy="60" r="52" transform="rotate(-90 60 60)"/></svg><div class="v-rt"><b id="vgp">0%</b><small>du travail effectué</small></div></div>
+      <div class="v-gb" id="vgb"></div>
+    </div>
+    <p class="sub v-note">Elle mesure le travail effectué (fiches révisées, questions répondues, flashcards revues), pas les scores obtenus aux quiz.</p>
+  </section>
+
+  <section class="on" id="stats"><h2><span>🔢 Statistiques principales</span></h2><div class="v-stats" id="vs"></div></section>
+
+  <section class="on" id="objectifs"><h2><span>🎯 Mes objectifs personnels</span><em class="pill" id="von"></em></h2>
+    <div class="v-card"><div id="vol"></div><button type="button" class="v-add" id="vadd">＋ Ajouter un objectif</button><p class="v-note">Les objectifs se mettent à jour tout seuls d’après ton travail sur le site.</p></div>
+  </section>
+
+  <section class="on" id="recent"><h2><span>🕘 Activités récentes</span></h2><div class="v-card"><ul class="v-rl" id="vr"></ul></div></section>
+
+  <section class="on" id="matieres"><h2><span>📚 Progression par matière</span></h2><div class="v-mats" id="vm"></div></section>
+
+  <section class="on" id="reco"><h2><span>💡 Recommandations personnalisées</span></h2><div class="v-recos" id="vc"></div></section>
+
+  <div class="modal" id="om" hidden><div class="mp v-om" role="dialog" aria-modal="true" aria-labelledby="omt">
+    <button type="button" class="mx" id="omx" aria-label="Fermer">✕</button>
+    <span class="v-tag">MES OBJECTIFS</span>
+    <h3 id="omt" class="v-omt">Créer un objectif</h3>
+    <p class="v-osub">Définis un objectif pour progresser dans tes révisions.</p>
+    <hr>
+    <h4>1. Quel type d’objectif souhaites-tu atteindre ?</h4>
+    <div class="v-types" id="ot"></div>
+    <hr>
+    <h4>2. Paramètres de l’objectif</h4>
+    <label class="v-l">Nom de l’objectif<input class="v-in" id="on" type="text" maxlength="60"></label>
+    <label class="v-l" id="lma">Matière concernée<select class="v-in" id="oma"></select></label>
+    <label class="v-l" id="lca" hidden>Catégorie<select class="v-in" id="oca"><option value="">Toutes les catégories</option><option value="def">Définitions</option><option value="por">Ports</option><option value="cmd">Commandes</option></select></label>
+    <div class="v-two">
+      <label class="v-l">Objectif à atteindre<span class="v-num"><input class="v-in" id="ov" type="number" min="1" step="1" value="5"><em id="ou">Quiz</em></span></label>
+      <label class="v-l">Période<select class="v-in" id="op"><option value="today">Aujourd’hui</option><option value="week" selected>Cette semaine</option><option value="month">Ce mois-ci</option><option value="none">Sans limite</option></select></label>
+    </div>
+    <label class="v-l" id="lun" hidden>Unité de mesure<input class="v-in" id="oun" type="text" maxlength="24" placeholder="dossier, chapitre, page…"></label>
+    <label class="v-l" id="lmin">Score minimum (%) <small>facultatif</small><input class="v-in" id="omi" type="number" min="0" max="100" step="5" value="0"></label>
+    <label class="v-l" id="lmq" hidden>Nombre minimum de quiz pour valider<input class="v-in" id="omq" type="number" min="1" step="1" value="3"></label>
+    <label class="v-l">Répétition<select class="v-in" id="orp"><option value="once">Une seule fois (objectif ponctuel)</option><option value="day">Chaque jour (objectif récurrent)</option><option value="week">Chaque semaine (objectif récurrent)</option></select></label>
+    <hr>
+    <h4>3. Dates et rappels</h4>
+    <label class="v-l">Date de début<input class="v-in" id="od1" type="date"></label>
+    <label class="v-l">Date limite <small>facultative</small><input class="v-in" id="od2" type="date"></label>
+    <div class="v-rem"><div><b>Activer les rappels</b><small>Recevoir un rappel pour mes objectifs.</small></div><button type="button" class="v-tog on" id="orm" role="switch" aria-checked="true">Activé</button></div>
+    <label class="v-l">Description personnelle <small>facultative</small><input class="v-in" id="ode" type="text" maxlength="120"></label>
+    <hr>
+    <button type="button" class="btn v-save" id="osv">⊕ Créer mon objectif</button>
+    <p class="v-note">Tu pourras modifier ou supprimer ton objectif à tout moment.</p>
+  </div></div>
+</main>
+<footer>made with ♥ et beaucoup de <code>sudo</code> · aucun paquet n’a été perdu pendant la fabrication</footer>
+<script src="js/bg.js"></script><script src="js/data.js"></script><script src="js/srs.js"></script><script src="js/obj.js"></script><script src="js/vue-ensemble.js"></script>
+</body>
+</html>

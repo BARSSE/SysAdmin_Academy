@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SysAdmin Academy · Mes résultats</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/common.js"></script>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header>
+  <div class="top">
+    <a href="index.html" aria-label="Accueil"><img class="logo" src="img/logo-texte.png" alt="SysAdmin Academy"></a>
+    <div class="tools"><nav class="nav"><a href="index.html">🏠 Accueil</a><a href="cours.html">📚 Cours</a><a href="exercices.html">🧪 Exercices</a><a href="infos.html">🎓 Infos BTS</a></nav></div>
+  </div>
+</header>
+<main>
+  <div class="rs-wrap">
+    <div class="rs-head">
+      <a class="rs-back" href="progression.html">← Ma progression</a>
+      <h1>Mes résultats</h1>
+      <p class="rs-sub">Analyse de tes performances et de tes évaluations</p>
+      <div class="rs-kpis" id="rk"></div>
+    </div>
+    <div class="rs-body">
+      <div class="rs-filters">
+        <label class="rs-fl">Matière
+          <select class="rs-in" id="rfm"><option value="">Toutes les matières</option><option value="sisr">SISR</option><option value="cejm">CEJM</option><option value="mathinfo">Maths pour l’informatique</option><option value="mathapp">Maths approfondies</option></select>
+        </label>
+        <div class="rs-fl">Période
+          <div class="rs-seg" id="rfp" role="group" aria-label="Période"><button type="button" data-p="7" aria-pressed="false">7 derniers jours</button><button type="button" data-p="30" aria-pressed="false">30 derniers jours</button><button type="button" data-p="0" aria-pressed="true">Toute la période</button></div>
+        </div>
+      </div>
+
+      <section id="evolution" class="rs-sec on">
+        <div class="rs-sh"><h2>Évolution de mes résultats</h2><span class="rs-badge" id="rtr"></span></div>
+        <p class="rs-note" id="rcap"></p>
+        <div class="rs-seg" id="rfo" role="group" aria-label="Type de courbe"><button type="button" data-m="ind" aria-pressed="false">Scores individuels</button><button type="button" data-m="week" aria-pressed="true">Moyenne par semaine</button><button type="button" data-m="month" aria-pressed="false">Moyenne par mois</button></div>
+        <div class="rs-legend"><i aria-hidden="true"></i><div><span>Moyenne</span><b id="rav">–</b></div></div>
+        <div class="rs-chart" id="rch"></div>
+        <p class="rs-note">La courbe représente la moyenne des scores obtenus par période, pas la progression des fiches terminées.</p>
+      </section>
+
+      <section id="matieres" class="rs-sec on">
+        <div class="rs-sh"><h2>Résultats par matière</h2></div>
+        <p class="rs-note">Clique sur une matière pour voir tous ses quiz.</p>
+        <div id="rm"></div>
+      </section>
+
+      <section id="dernieres" class="rs-sec on">
+        <div class="rs-sh"><h2>Dernières évaluations</h2><button type="button" class="rs-link" id="rall">Voir tout</button></div>
+        <ul class="rs-list" id="rl"></ul>
+      </section>
+    </div>
+  </div>
+
+  <div class="rs-duo">
+    <div class="rs-card rs-good"><h3>📈 Mes points forts</h3><ul id="rpf"></ul></div>
+    <div class="rs-card rs-warn"><h3>🎯 À améliorer</h3><ul id="rpa"></ul></div>
+  </div>
+  <p class="rs-foot">Points forts et points à améliorer sont calculés sur ta dernière réponse à chaque question du quiz (3 réponses minimum par thème).</p>
+
+  <div class="modal" id="rmd" hidden><div class="mp" role="dialog" aria-modal="true" aria-label="Détail d’une matière"><button type="button" class="mx" id="rmx" aria-label="Fermer">✕</button><div id="rmb"></div></div></div>
+</main>
+<footer>made with ♥ et beaucoup de <code>sudo</code> · aucun paquet n’a été perdu pendant la fabrication</footer>
+<script src="js/bg.js"></script><script src="js/resultats.js"></script>
+</body>
+</html>

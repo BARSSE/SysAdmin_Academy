@@ -19,14 +19,41 @@
   <div class="hero">
     <div class="bigico" aria-hidden="true">🃏</div>
     <h1>Flashcards</h1>
-    <p class="sub">230 cartes : clique sur la carte pour la retourner</p>
-    <div class="chips"><button class="chip" data-id="sig" aria-pressed="true"><span class="ci">📖</span><b>Définitions</b><small>178 cartes</small></button><button class="chip" data-id="por" aria-pressed="false"><span class="ci">🔌</span><b>Ports</b><small>24 cartes</small></button><button class="chip" data-id="cmd" aria-pressed="false"><span class="ci">⌨️</span><b>Commandes</b><small>28 cartes</small></button><button class="chip" data-id="all" aria-pressed="false"><span class="ci">🎲</span><b>Tout</b><small>230 cartes</small></button></div>
+    <p class="sub">381 cartes : clique sur la carte pour la retourner</p>
+    <div class="chips"><button class="chip" data-id="sig" aria-pressed="true"><span class="ci">📖</span><b>Définitions</b><small>329 cartes</small></button><button class="chip" data-id="por" aria-pressed="false"><span class="ci">🔌</span><b>Ports</b><small>24 cartes</small></button><button class="chip" data-id="cmd" aria-pressed="false"><span class="ci">⌨️</span><b>Commandes</b><small>28 cartes</small></button><button class="chip" data-id="all" aria-pressed="false"><span class="ci">🎲</span><b>Tout</b><small>381 cartes</small></button></div>
   </div>
   <div class="fcw"><div class="fc" id="fc"><div class="in"><div class="f" id="fq"></div><div class="b" id="fa"></div></div></div>
   <div class="bar"><i id="pb"></i></div><p class="sub center" id="cnt"></p>
-  <div class="row"><button class="btn" id="pv">← Précédente</button><button class="btn alt" id="fl">🔄 Retourner</button><button class="btn" id="nx">Suivante →</button><button class="btn alt" id="sh">🔀 Mélanger</button></div></div>
+  <div class="row"><button class="btn" id="pv">← Précédente</button><button class="btn alt" id="fl">🔄 Retourner</button><button class="btn" id="nx">Suivante →</button><button class="btn alt" id="sh">🔀 Mélanger</button></div>
+  <div class="row"><button class="btn" id="ok">✓ Je la savais</button><button class="btn alt" id="ko">✗ À revoir</button></div></div>
+  <section class="fs-wrap on" id="fs" hidden aria-live="polite">
+    <div class="fs-top"><span class="fs-tag" id="fstag">SESSION DE RÉVISION</span><span class="fs-cnt" id="fsc">Carte 1 / 1</span></div>
+    <div class="fs-seg" id="fss" aria-hidden="true"></div>
+    <div id="fsm">
+      <p class="fs-cat" id="fscat"></p>
+      <h2 class="fs-q" id="fsq"></h2>
+      <p class="fs-hint" id="fsh">Essaie de répondre avant de révéler la réponse.</p>
+      <div class="fs-box" id="fsbx">
+        <div id="fsbi"><span class="fs-brain" aria-hidden="true">🧠</span><b>À toi de jouer !</b><small>Réfléchis, puis affiche la réponse.</small><button type="button" class="fs-show" id="fsr">Afficher la réponse</button></div>
+        <div id="fsa" class="fs-ans" hidden></div>
+      </div>
+      <p class="fs-hint" id="fsh2">Après avoir révélé la réponse, tu choisis ton niveau de maîtrise :</p>
+      <div class="fs-rate" id="fsg">
+        <button type="button" class="g0" data-g="0" disabled><span aria-hidden="true">🔁</span><b>À revoir</b><small></small></button>
+        <button type="button" class="g1" data-g="1" disabled><span aria-hidden="true">😅</span><b>Difficile</b><small></small></button>
+        <button type="button" class="g2" data-g="2" disabled><span aria-hidden="true">✅</span><b>Bien</b><small></small></button>
+        <button type="button" class="g3" data-g="3" disabled><span aria-hidden="true">⚡</span><b>Facile</b><small></small></button>
+      </div>
+    </div>
+    <div id="fse" hidden>
+      <span class="fs-brain" aria-hidden="true">🎉</span><h2 class="fs-q" id="fet">Session terminée !</h2>
+      <div class="fs-sum" id="fsum"></div>
+      <div class="row"><a class="btn" href="memorisation.html">← Retour à Mémorisation</a><button type="button" class="btn alt" id="fsn">↻ Nouvelle session</button><button type="button" class="btn alt" id="fsl">🃏 Révision libre</button></div>
+    </div>
+    <button type="button" class="fs-quit" id="fsx">Quitter la session</button>
+  </section>
 </main>
 <footer>made with ♥ et beaucoup de <code>sudo</code> · aucun paquet n’a été perdu pendant la fabrication</footer>
-<script src="js/bg.js"></script><script src="js/data.js"></script><script src="js/flashcards.js"></script>
+<script src="js/bg.js"></script><script src="js/data.js"></script><script src="js/srs.js"></script><script src="js/obj.js"></script><script src="js/flashcards.js"></script>
 </body>
 </html>

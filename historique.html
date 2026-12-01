@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SysAdmin Academy · Historique</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/common.js"></script>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header>
+  <div class="top">
+    <a href="index.html" aria-label="Accueil"><img class="logo" src="img/logo-texte.png" alt="SysAdmin Academy"></a>
+    <div class="tools"><nav class="nav"><a href="index.html">🏠 Accueil</a><a href="cours.html">📚 Cours</a><a href="exercices.html">🧪 Exercices</a><a href="infos.html">🎓 Infos BTS</a></nav></div>
+  </div>
+</header>
+<main>
+  <div class="mm-wrap">
+    <a class="mm-back" href="progression.html">← Ma progression</a>
+    <div class="mm-head"><div><small>SYSADMIN ACADEMY / SUIVI</small><h1>Historique</h1><p>Retrouve toutes tes activités et tes progrès.</p></div><span class="mm-ico" aria-hidden="true">🕘</span></div>
+
+    <div class="mm-tiles" id="hk"></div>
+
+    <div class="mm-card" style="--i:5">
+      <h2>Filtrer les activités</h2>
+      <p class="mm-cap">Période</p>
+      <div class="hs-chips" id="hp" role="group" aria-label="Période"><button type="button" data-p="7">7 jours</button><button type="button" data-p="30">30 jours</button><button type="button" data-p="90">3 mois</button><button type="button" data-p="0" aria-pressed="true">Tout</button></div>
+      <p class="mm-cap">Type d’activité</p>
+      <div class="hs-chips" id="ht" role="group" aria-label="Type d’activité"><button type="button" data-t="all" aria-pressed="true">Toutes</button><button type="button" data-t="cours">Cours</button><button type="button" data-t="exo">Exercices</button><button type="button" data-t="quiz">Quiz</button><button type="button" data-t="flash">Flashcards</button><button type="button" data-t="obj">Objectifs</button></div>
+      <input class="hs-in" id="hq" type="search" placeholder="Rechercher une activité…" aria-label="Rechercher une activité">
+    </div>
+
+    <div class="mm-card" style="--i:6">
+      <div class="mm-nh"><h2>Journal d’activité</h2><span class="mm-bd ok" id="hn"></span></div>
+      <div id="hj"></div>
+      <button type="button" class="hs-more" id="hm" hidden>Afficher les activités précédentes <span aria-hidden="true">⌄</span></button>
+      <button type="button" class="hs-exp" id="hx">⬇️ Exporter ce journal (CSV)</button>
+    </div>
+
+    <div class="mm-card" style="--i:7" id="hr"></div>
+
+    <p class="mm-foot">Chaque activité est enregistrée dans ton navigateur avec sa date. Clique sur une ligne pour en voir le détail.</p>
+  </div>
+
+  <div class="modal" id="hmd" hidden><div class="mp hs-mp" role="dialog" aria-modal="true" aria-label="Détail de l’activité"><button type="button" class="mx" id="hmx" aria-label="Fermer">✕</button><div id="hmb"></div></div></div>
+</main>
+<footer>made with ♥ et beaucoup de <code>sudo</code> · aucun paquet n’a été perdu pendant la fabrication</footer>
+<script src="js/bg.js"></script><script src="js/data.js"></script><script src="js/obj.js"></script><script src="js/historique.js"></script>
+</body>
+</html>

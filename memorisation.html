@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SysAdmin Academy · Mémorisation</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/common.js"></script>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header>
+  <div class="top">
+    <a href="index.html" aria-label="Accueil"><img class="logo" src="img/logo-texte.png" alt="SysAdmin Academy"></a>
+    <div class="tools"><nav class="nav"><a href="index.html">🏠 Accueil</a><a href="cours.html">📚 Cours</a><a href="exercices.html">🧪 Exercices</a><a href="infos.html">🎓 Infos BTS</a></nav></div>
+  </div>
+</header>
+<main>
+  <div class="mm-wrap">
+    <a class="mm-back" href="progression.html">← Ma progression</a>
+    <div class="mm-head"><div><small>SYSADMIN ACADEMY / RÉVISIONS</small><h1>Mémorisation</h1><p>Entretenir ses connaissances, un jour à la fois.</p></div><span class="mm-ico" aria-hidden="true">🧠</span></div>
+
+    <div class="mm-card mm-next" id="mn" style="--i:0"></div>
+
+    <div class="mm-tiles" id="mt"></div>
+
+    <div class="mm-card" id="mg" style="--i:5"></div>
+
+    <div class="mm-card" id="mc" style="--i:6"></div>
+
+    <div class="mm-card" id="mo" style="--i:7">
+      <h2>Choisir son mode de révision</h2>
+      <a class="mm-mode" href="flashcards.html#session"><span class="mm-mi" aria-hidden="true">📅</span><span class="mm-mx"><b>Révision intelligente</b><small>Les cartes dues aujourd’hui, selon leur difficulté.</small></span><i aria-hidden="true">›</i></a>
+      <a class="mm-mode" href="flashcards.html"><span class="mm-mi" aria-hidden="true">🗂️</span><span class="mm-mx"><b>Révision libre</b><small>Choisir ses cartes sans échéance.</small></span><i aria-hidden="true">›</i></a>
+      <button type="button" class="mm-mode" id="mtg" aria-expanded="false"><span class="mm-mi" aria-hidden="true">🎯</span><span class="mm-mx"><b>Révision ciblée</b><small>Définitions, ports ou commandes.</small></span><i aria-hidden="true">›</i></button>
+      <div class="mm-sub" id="msb" hidden><a href="flashcards.html#session-def">📖 Définitions</a><a href="flashcards.html#session-por">🔌 Ports réseau</a><a href="flashcards.html#session-cmd">⌨️ Commandes</a></div>
+    </div>
+
+    <div class="mm-card" id="mh" style="--i:8"></div>
+
+    <div class="mm-card" id="ma" style="--i:9"></div>
+
+    <p class="mm-foot">Données issues de ton système de flashcards : sessions notées (À revoir, Difficile, Bien, Facile) et répétition espacée.</p>
+  </div>
+</main>
+<footer>made with ♥ et beaucoup de <code>sudo</code> · aucun paquet n’a été perdu pendant la fabrication</footer>
+<script src="js/bg.js"></script><script src="js/data.js"></script><script src="js/srs.js"></script><script src="js/memorisation.js"></script>
+</body>
+</html>

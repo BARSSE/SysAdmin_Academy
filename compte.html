@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SysAdmin Academy · Mon compte</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/compte.css">
+<script src="js/common.js"></script>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header>
+  <div class="top">
+    <a href="index.html" aria-label="Accueil"><img class="logo" src="img/logo-texte.png" alt="SysAdmin Academy"></a>
+    <div class="tools"><nav class="nav"><a href="index.html">🏠 Accueil</a><a href="cours.html">📚 Cours</a><a href="exercices.html">🧪 Exercices</a><a href="infos.html">🎓 Infos BTS</a></nav></div>
+  </div>
+</header>
+<main>
+  <section class="on cpw" id="compte">
+    <div class="cp-warn" id="cpw" hidden role="alert">⚠️ Le stockage local de ton navigateur est indisponible (navigation privée ou cookies bloqués) : tes réglages et ta progression ne pourront pas être enregistrés ni sauvegardés ici.</div>
+
+    <div class="cp-top">
+      <div class="cp-id">
+        <div class="cp-avatar" id="cav" aria-hidden="true">É</div>
+        <div class="cp-tt"><h1>Mon compte</h1><p class="sub">Gérer mon espace personnel</p></div>
+        <span class="cp-badge" title="Aucun compte n’est nécessaire : tout reste dans ce navigateur">Local</span>
+      </div>
+      <div class="cp-card">
+        <small class="cp-lab">MON PROFIL</small>
+        <b class="cp-name" id="cnm">Mon espace étudiant</b>
+        <span class="cp-meta" id="cmt">Profil à compléter</span>
+        <hr>
+        <div class="cp-kv"><span>Espace créé le</span><b id="ccr">—</b></div>
+        <div class="cp-kv"><span>Dernière activité</span><b id="cla">—</b></div>
+      </div>
+    </div>
+
+    <h2><span>⚙️ Préférences</span></h2>
+    <div class="cp-list">
+      <details class="cp-row" id="dprof">
+        <summary><span class="cp-ic">👤</span><span class="cp-st"><b>Informations personnelles</b><small>Nom, prénom, formation</small></span><i class="cp-chev" aria-hidden="true"></i></summary>
+        <form class="cp-body" id="fprof" autocomplete="off" novalidate>
+          <p class="sub">Tout est facultatif. Ces informations restent sur cet appareil.</p>
+          <div class="cp-grid">
+            <label>Prénom<input id="ppre" type="text" maxlength="60" placeholder="Facultatif"></label>
+            <label>Nom<input id="pnom" type="text" maxlength="60" placeholder="Facultatif"></label>
+            <label>Formation<input id="pfor" type="text" maxlength="60" list="lfor" placeholder="Ex. : BTS SIO"><datalist id="lfor"><option value="BTS SIO"><option value="BTS CIEL"><option value="Autre formation"></datalist></label>
+            <label>Option du BTS<select id="popt"><option value="">Non renseignée</option><option>SISR</option><option>SLAM</option><option>Autre</option></select></label>
+            <label>Année de formation<select id="pann"><option value="">Non renseignée</option><option>1re année</option><option>2e année</option><option>Autre</option></select></label>
+          </div>
+          <div class="row cp-left"><button class="btn" type="submit">💾 Enregistrer</button><button class="btn alt" type="button" id="pclr">Effacer mon profil</button></div>
+        </form>
+      </details>
+
+      <details class="cp-row" id="dapp">
+        <summary><span class="cp-ic">🎨</span><span class="cp-st"><b>Apparence</b><small>Thème clair ou sombre, affichage</small></span><i class="cp-chev" aria-hidden="true"></i></summary>
+        <div class="cp-body">
+          <div class="cp-opt"><div class="cp-ot"><b>Thème</b><small>« Automatique » suit le réglage de ton appareil.</small></div>
+            <div class="cp-seg" id="sth" role="group" aria-label="Thème"><button type="button" data-v="auto">Automatique</button><button type="button" data-v="light">☀️ Clair</button><button type="button" data-v="dark">🌙 Sombre</button></div></div>
+          <div class="cp-opt"><div class="cp-ot"><b>Taille du texte</b><small>Agrandit tout le site.</small></div>
+            <div class="cp-seg" id="sfs" role="group" aria-label="Taille du texte"><button type="button" data-v="normal">Normale</button><button type="button" data-v="large">Grande</button></div></div>
+          <div class="cp-opt"><div class="cp-ot"><b>Animations réduites</b><small>Coupe les effets et les transitions.</small></div>
+            <button type="button" class="cp-sw" id="wan" role="switch" aria-checked="false" aria-label="Animations réduites"></button></div>
+          <div class="cp-opt"><div class="cp-ot"><b>Fond animé</b><small>Affiche le décor en arrière-plan.</small></div>
+            <button type="button" class="cp-sw" id="wbg" role="switch" aria-checked="true" aria-label="Fond animé"></button></div>
+        </div>
+      </details>
+
+      <details class="cp-row" id="drev">
+        <summary><span class="cp-ic">🧠</span><span class="cp-st"><b>Préférences de révision</b><small>Mémorisation, flashcards, objectifs</small></span><i class="cp-chev" aria-hidden="true"></i></summary>
+        <div class="cp-body">
+          <h4>Mémorisation et flashcards</h4>
+          <div class="cp-opt"><div class="cp-ot"><b>Flashcards par session</b><small>Nombre maximal de cartes dans une session de révision.</small></div>
+            <select id="sfm" aria-label="Flashcards par session"><option value="10">10 cartes</option><option value="20">20 cartes</option><option value="30">30 cartes</option><option value="50">50 cartes</option></select></div>
+          <div class="cp-opt"><div class="cp-ot"><b>Nouvelles cartes par session</b><small>Les cartes à revoir (répétition espacée) passent toujours en premier.</small></div>
+            <select id="sfn" aria-label="Nouvelles cartes par session"><option value="0">Aucune</option><option value="5">5 cartes</option><option value="10">10 cartes</option><option value="15">15 cartes</option><option value="20">20 cartes</option></select></div>
+          <h4>Objectifs</h4>
+          <div class="cp-opt"><div class="cp-ot"><b>Rappels d’échéance</b><small>Active les rappels par défaut quand tu crées un objectif.</small></div>
+            <button type="button" class="cp-sw" id="wrm" role="switch" aria-checked="true" aria-label="Rappels d’échéance"></button></div>
+          <div class="cp-ot cp-oh"><b>Valeurs proposées à la création d’un objectif</b></div>
+          <div class="cp-grid cp-num">
+            <label>Flashcards par jour<input id="ofl" type="number" min="1" max="200" inputmode="numeric"></label>
+            <label>Quiz par semaine<input id="oqz" type="number" min="1" max="50" inputmode="numeric"></label>
+            <label>Fiches par semaine<input id="ocr" type="number" min="1" max="30" inputmode="numeric"></label>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <h2><span>💾 Sauvegarde et restauration</span></h2>
+    <div class="cp-box">
+      <div class="cp-state"><div><b>État de mes données</b><p class="sub" id="cst">Tes données sont stockées sur cet appareil.</p></div><span class="cp-badge" id="cbd">Enregistrées</span></div>
+      <div class="cp-kv cp-big"><span>Dernière sauvegarde</span><b id="clb">Jamais</b></div>
+      <div class="cp-kv cp-big"><span>Dernière activité</span><b id="cla2">—</b></div>
+      <h4>Principales données enregistrées</h4>
+      <div class="cp-counts" id="ccn"></div>
+      <div class="cp-acts">
+        <button type="button" class="cp-act" id="bex"><span class="cp-ai" aria-hidden="true">⬇️</span><span class="cp-st"><b>Exporter mes données</b><small>Télécharger une sauvegarde JSON</small></span><i class="cp-chev" aria-hidden="true"></i></button>
+        <button type="button" class="cp-act" id="bim"><span class="cp-ai" aria-hidden="true">⬆️</span><span class="cp-st"><b>Restaurer une sauvegarde</b><small>Importer un fichier JSON</small></span><i class="cp-chev" aria-hidden="true"></i></button>
+        <input type="file" id="fin" accept=".json,application/json" hidden>
+      </div>
+      <div class="cp-safe" id="csf" hidden></div>
+      <p class="cp-note">🔒 Rien n’est envoyé sur Internet : le fichier reste sur ton appareil. Le contenu des cours, des exercices et des flashcards n’est pas inclus, seulement tes données personnelles.</p>
+    </div>
+
+    <h2><span>🚪 Session</span></h2>
+    <div class="cp-box cp-danger">
+      <button type="button" class="cp-act cp-bad" id="blo"><span class="cp-ai" aria-hidden="true">🚪</span><span class="cp-st"><b>Déconnexion</b><small>Quitter cet espace et effacer les données de cet appareil</small></span><i class="cp-chev" aria-hidden="true"></i></button>
+      <p class="cp-note">Avant de te déconnecter, tu pourras télécharger une sauvegarde de ta progression pour la retrouver plus tard avec « Restaurer une sauvegarde ».</p>
+    </div>
+
+    <h2><span>🛡️ Zone de sécurité</span></h2>
+    <div class="cp-box cp-danger">
+      <button type="button" class="cp-act cp-bad" id="brs"><span class="cp-ai" aria-hidden="true">🗑️</span><span class="cp-st"><b>Réinitialiser ma progression</b><small>Effacer les données de progression de cet appareil</small></span><i class="cp-chev" aria-hidden="true"></i></button>
+      <p class="cp-note">Ton profil, tes préférences et tous les contenus du site sont conservés. Une sauvegarde de sécurité est créée avant l’effacement.</p>
+    </div>
+  </section>
+
+</main>
+<footer>made with ♥ et beaucoup de <code>sudo</code> · aucun paquet n’a été perdu pendant la fabrication</footer>
+<div class="modal" id="imd" hidden><div class="mp" role="dialog" aria-modal="true" aria-labelledby="imt"><button type="button" class="mx" id="imx" aria-label="Fermer">✕</button><h3 id="imt">Restaurer une sauvegarde</h3><div id="imb"></div></div></div>
+<div class="modal" id="lmd" hidden><div class="mp" role="dialog" aria-modal="true" aria-labelledby="lmt"><button type="button" class="mx" id="lmx" aria-label="Fermer">✕</button><h3 id="lmt">Déconnexion</h3><div id="lmb"></div></div></div>
+<div class="modal" id="rmd" hidden><div class="mp" role="dialog" aria-modal="true" aria-labelledby="rmt"><button type="button" class="mx" id="rmx" aria-label="Fermer">✕</button><h3 id="rmt">Réinitialiser ma progression ?</h3>
+    <p class="cp-mdp">Cette action efface sur cet appareil : fiches terminées, résultats de quiz et d’exercices, mémorisation des flashcards, objectifs et historique des activités.</p>
+    <p class="cp-mdp">Ton profil, tes préférences et les contenus du site ne sont pas supprimés. Une sauvegarde de sécurité est conservée avant l’effacement, et tu pourras la restaurer.</p>
+    <label class="cp-conf">Pour confirmer, tape <code>REINITIALISER</code><input id="rmi" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+    <div class="row cp-left"><button type="button" class="btn alt" id="rmn">Annuler</button><button type="button" class="btn cp-del" id="rmo" disabled>🗑️ Réinitialiser</button></div></div></div>
+<div class="cp-toast" id="cto" role="status" aria-live="polite" hidden></div>
+<script src="js/bg.js"></script><script src="js/compte-core.js"></script><script src="js/compte.js"></script>
+</body>
+</html>
