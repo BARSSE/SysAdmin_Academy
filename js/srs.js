@@ -17,11 +17,12 @@ n.iv=Math.max(1,iv);n.reps=(n.reps||0)+1;n.due=now+n.iv*DAY}
 return n}
 function lab(ms){var m=Math.round(ms/MIN);if(m<60)return"≈ "+Math.max(1,m)+" min";var d=Math.round(ms/DAY);return d<1?"≈ "+Math.round(ms/36e5)+" h":d<14?d+" j":d<60?Math.round(d/7)+" sem.":Math.round(d/30)+" mois"}
 function labels(e,now){now=now||Date.now();return[0,1,2,3].map(function(g){return lab(rate(e,g,now).due-now)})}
-function cards(D){var L=[],seen={};function add(k,a,d,m,l){if(seen[k])return;seen[k]=1;L.push({k:k,q:k,a:a,d:d,m:m,l:l})}
-D.G.forEach(function(x){add(x[0]+" ?",x[1]+" — "+x[2],"def","sisr","Sigle")});
-Object.keys(D.D).forEach(function(m){D.D[m].forEach(function(x){add("Définition : "+x[0]+" ?",x[1],"def",m,"Définition")})});
-D.P.forEach(function(x){add("Port de "+x[2]+" ?",x[0]+" / "+x[1]+" — "+x[3],"por","sisr","Port réseau")});
-D.C.forEach(function(x){add(x[0],"<code>"+String(x[1]).replace(/<\/?code>/g,"")+"</code>","cmd","sisr","Commande")});
+function yr(D,name,cs,fb){if(D.YO&&D.YO[name])return D.YO[name];var s={};(cs||[]).forEach(function(i){var f=D.F[i];if(!f)return;if(/sisr-1ere-annee/.test(f[1]))s[1]=1;else if(/\/sisr\//.test(f[1]))s[2]=1});return Object.keys(s).sort().join("")||fb||"2"}
+function cards(D){var L=[],seen={};function add(k,a,d,m,l,y){if(seen[k])return;seen[k]=1;L.push({k:k,q:k,a:a,d:d,m:m,l:l,y:y||""})}
+D.G.forEach(function(x){add(x[0]+" ?",x[1]+" — "+x[2],"def","sisr","Sigle",yr(D,x[0],x[3]))});
+Object.keys(D.D).forEach(function(m){D.D[m].forEach(function(x){add("Définition : "+x[0]+" ?",x[1],"def",m,"Définition",m==="sisr"?yr(D,x[0],x[2]):"")})});
+D.P.forEach(function(x){add("Port de "+x[2]+" ?",x[0]+" / "+x[1]+" — "+x[3],"por","sisr","Port réseau",yr(D,x[0],x[10]))});
+D.C.forEach(function(x){add(x[0],"<code>"+String(x[1]).replace(/<\/?code>/g,"")+"</code>","cmd","sisr","Commande",yr(D,x[0],[],x[2]))});
 return L}
 return{norm:norm,state:state,rate:rate,labels:labels,cards:cards,DAY:DAY}
 })();

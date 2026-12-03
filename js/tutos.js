@@ -435,5 +435,66 @@ window.TUTOS=[
 "a"
 ]
 ]
+},
+{
+"id": "ap11",
+"t": "AP11 · Mise en place de dispositifs de sécurité (SSH, OpenVPN, Fail2ban)",
+"l": [
+[
+"Protocole SSH : fonctionnement et sécurité (Lockself)",
+"https://www.lockself.com/blog/protocole-ssh-fonctionnement-securite",
+"a"
+],
+[
+"Nmap : scans des ports TCP et UDP",
+"https://www.it-connect.fr/chapitres/nmap-scans-des-ports-tcp-et-udp/",
+"a"
+],
+[
+"Authentification SSH par clés (tutos.eu)",
+"https://www.tutos.eu/3194",
+"a"
+],
+[
+"Authentification SSH par clés (IT-Connect)",
+"https://www.it-connect.fr/chapitres/authentification-ssh-par-cles/",
+"a"
+],
+[
+"Mettre en place Fail2ban sur Debian",
+"https://fr-wiki.ikoula.com/fr/Mettre_en_place_fail2ban_sur_Debian",
+"a"
+],
+[
+"Premiers pas avec Fail2ban",
+"https://www.it-connect.fr/premiers-pas-avec-fail2ban/",
+"a"
+],
+[
+"Fail2ban (Ubuntu-fr)",
+"http://doc.ubuntu-fr.org/fail2ban",
+"a"
+],
+[
+"Fail2ban : bannir automatiquement les intrus",
+"https://www.linuxtricks.fr/wiki/fail2ban-bannir-automatiquement-les-intrus",
+"a"
+],
+[
+"Fail2ban : notifications par e-mail",
+"https://edywerder.ch/fail2ban-email-notification/",
+"a"
+],
+[
+"Configurer Sendmail pour utiliser un relais SMTP",
+"https://bobcares.com/blog/configure-sendmail-to-use-smtp-relay/",
+"a"
+],
+[
+"Sendmail : « unqualified hostname unknown, sleeping for retry »",
+"https://linuxconfig.org/sendmail-unqualified-hostname-unknown-sleeping-for-retry-unqualified-hostname",
+"a"
+]
+]
 }
 ];

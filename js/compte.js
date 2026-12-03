@@ -1,5 +1,5 @@
 (function(){
-var C=window.CompteCore,d=document,root=d.documentElement,$=function(i){return d.getElementById(i)};
+var C=window.CompteCore,SA=window.SASession,d=document,root=d.documentElement,$=function(i){return d.getElementById(i)};
 var OK=C.available(),pending=null,lastFocus=null,toastT=null;
 function fmtLong(t){return new Date(t).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}
 function fmtShort(t){return new Date(t).toLocaleDateString("fr-FR")}
@@ -19,23 +19,45 @@ function applyTheme(th){
  if(b)b.textContent=l?"🌙 Sombre":"☀️ Clair";
  if(window.BG&&BG.refresh)BG.refresh()}
 
-/* ---------- profil ---------- */
-function readProfile(){return C.normProfile(C.rd("sa-profile"))}
+/* ---------- profil et compte ---------- */
 function renderTop(){
- var p=readProfile(),S=C.collect(),full=((p.prenom||"")+" "+(p.nom||"")).trim();
- $("cnm").textContent=full||"Mon espace étudiant";
- var meta=[p.formation,p.option?"Option "+p.option:"",p.annee].filter(Boolean).join(" · ");
- $("cmt").textContent=meta||"Profil à compléter";
- var ini=(p.prenom||p.nom||"É").trim().charAt(0)||"É";$("cav").textContent=ini;
- $("ccr").textContent=p.created?fmtLong(p.created):"—";
+ var acc=SA.current(),S=C.collect(),cav=$("cav");
+ $("cnm").textContent=acc?(acc.prenom+" "+acc.nom).trim():"Mon espace étudiant";
+ $("cmt").textContent=acc?"BTS SIO · Option SISR · "+acc.annee:"Aucun compte (facultatif)";
+ SA.avatar(cav,acc);
+ var bg=$("cbg");bg.textContent=acc?"Connecté":"Non connecté";bg.className="cp-badge"+(acc?"":" off");
+ bg.title=acc?"Tu es connecté·e à ton compte":"Un compte est facultatif : tout reste dans ce navigateur";
+ $("ccl").textContent=acc?"Compte créé le":"Espace créé le";
+ $("ccr").textContent=acc?fmtLong(acc.created):"—";
+ $("bcr").hidden=$("bli").hidden=!!acc;$("bed").hidden=!acc;
  var la=C.lastActivity(S);$("cla").textContent=fmtRel(la);$("cla2").textContent=fmtRel(la)}
-function fillProfileForm(){var p=readProfile();$("ppre").value=p.prenom||"";$("pnom").value=p.nom||"";$("pfor").value=p.formation||"";$("popt").value=p.option||"";$("pann").value=p.annee||""}
-function ensureCreated(){if(!OK)return;var p=readProfile();if(!p.created){p.created=Date.now();C.wr("sa-profile",p)}}
-$("fprof").addEventListener("submit",function(e){e.preventDefault();if(!OK)return toast("Stockage local indisponible.",true);
- var p=C.normProfile({prenom:$("ppre").value,nom:$("pnom").value,formation:$("pfor").value,option:$("popt").value,annee:$("pann").value,created:readProfile().created||Date.now()});
- if(!C.wr("sa-profile",p))return toast("Impossible d’enregistrer le profil (stockage plein ?).",true);
- renderTop();toast("Profil enregistré sur cet appareil ✔")});
-$("pclr").addEventListener("click",function(){if(!OK)return;var p=readProfile(),k={};if(p.created)k.created=p.created;C.wr("sa-profile",k);fillProfileForm();renderTop();toast("Profil effacé (les informations ont été retirées de cet appareil).")});
+function fillProfileForm(){
+ var acc=SA.current();$("pout").hidden=!!acc;$("fprof").hidden=!acc;
+ if(!acc)return;
+ $("ppre").value=acc.prenom;$("pnom").value=acc.nom;$("pann").value=acc.annee;
+ SA.avatar($("pav"),acc);$("prm").hidden=!acc.photo}
+function renderAuth(){
+ var acc=SA.current();
+ $("sout").hidden=!!acc;$("sin").hidden=!acc;
+ $("sbx").textContent=acc?"Télécharger une sauvegarde JSON":"🔒 Connecte-toi pour sauvegarder ta progression";
+ $("sbi").textContent=acc?"Importer un fichier JSON":"🔒 Connecte-toi pour restaurer une sauvegarde";
+ $("bex").classList.toggle("cp-locked",!acc);$("bim").classList.toggle("cp-locked",!acc)}
+function renderAll(){renderTop();fillProfileForm();renderAuth();renderData()}
+d.addEventListener("sa-account",renderAll);
+$("bcr").addEventListener("click",SA.openCreate);$("bcr2").addEventListener("click",SA.openCreate);$("bcn").addEventListener("click",SA.openCreate);
+$("bli").addEventListener("click",SA.openLogin);$("bli2").addEventListener("click",SA.openLogin);$("bln").addEventListener("click",SA.openLogin);
+$("bed").addEventListener("click",function(){var r=$("dprof");r.open=true;r.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){$("ppre").focus()},350)});
+$("fprof").addEventListener("submit",function(e){e.preventDefault();
+ var r=SA.update({prenom:$("ppre").value,nom:$("pnom").value,annee:$("pann").value});
+ if(!r.ok)return toast(r.error,true);toast("Profil mis à jour ✔")});
+$("pph").addEventListener("click",function(){$("pfi").click()});
+$("pfi").addEventListener("change",function(){
+ var f=this.files&&this.files[0];this.value="";if(!f)return;
+ SA.readPhoto(f).then(function(u){var r=SA.update({photo:u});toast(r.ok?"Photo de profil mise à jour ✔":r.error,!r.ok)}).catch(function(m){toast(m,true)})});
+$("prm").addEventListener("click",function(){var r=SA.update({photo:""});toast(r.ok?"Photo retirée : tes initiales s’affichent.":r.error,!r.ok)});
+$("pdel").addEventListener("click",function(){
+ SA.confirm({title:"Supprimer mon compte ?",text:"Ton compte (nom, prénom, année et photo) sera supprimé de cet appareil et tu seras déconnecté·e. Ta progression actuelle n’est pas effacée.",ok:"🗑️ Supprimer mon compte",okSub:"Cette action est définitive.",danger:true,
+  onOk:function(){SA.removeAccount();toast("Compte supprimé. Tu n’es plus connecté·e.")}})});
 
 /* ---------- préférences ---------- */
 function prefs(){var p=C.prefsAll(C.normPrefs(C.rd("sa-pref")));p.theme=C.themeNow();return p}
@@ -68,13 +90,16 @@ function renderData(){
  C.COUNT_ORDER.forEach(function(k,i){var c=C.size(S.flat[k]);var b=el("div");b.style.setProperty("--i",i);b.appendChild(el("b",null,String(c)));b.appendChild(el("span",null,C.LABELS[k]));g.appendChild(b)});
  var mins=0,T=S.flat["sa-time"];Object.keys(T).forEach(function(k){mins+=T[k]});mins=Math.round(mins/60);
  var tb=el("div");tb.style.setProperty("--i",C.COUNT_ORDER.length);tb.appendChild(el("b",null,mins<60?mins+" min":Math.floor(mins/60)+" h "+("0"+mins%60).slice(-2)));tb.appendChild(el("span",null,"Temps de révision"));g.appendChild(tb);
- var has=n>0||Object.keys(readProfile()).length>0;
- var bd=$("cbd");
- if(!OK){bd.textContent="Indisponible";bd.className="cp-badge warn";$("cst").textContent="Le stockage local de ce navigateur est indisponible."}
- else if(!has){bd.textContent="Aucune donnée";bd.className="cp-badge warn";$("cst").textContent="Aucune donnée enregistrée pour l’instant : commence un quiz, une fiche ou des flashcards."}
- else{bd.textContent="Enregistrées";bd.className="cp-badge";$("cst").textContent="Tes données sont actuellement stockées sur cet appareil."+(C.rd("sa-lastbackup")?"":" Pense à faire une sauvegarde JSON.")}
+ renderBadge();
  var lb=C.rd("sa-lastbackup");$("clb").textContent=typeof lb==="number"?fmtShort(lb):"Jamais";
  renderSafety()}
+function renderBadge(){
+ var n=C.total(C.collect()),acc=SA.current(),bd=$("cbd");
+ if(!OK){bd.textContent="Indisponible";bd.className="cp-badge warn";$("cst").textContent="Le stockage local de ce navigateur est indisponible.";return}
+ if(!acc){bd.textContent="Non connecté";bd.className="cp-badge off";$("cst").textContent="Tu n’es pas connecté·e : crée un compte ou connecte-toi pour pouvoir sauvegarder ta progression.";return}
+ if(!n){bd.textContent="Aucune donnée";bd.className="cp-badge warn";$("cst").textContent="Aucune donnée enregistrée pour l’instant : commence un quiz, une fiche ou des flashcards.";return}
+ if(SA.isUnsaved()){bd.textContent="Non sauvegardées";bd.className="cp-badge warn";$("cst").textContent="Ta progression a changé depuis ta dernière sauvegarde. Exporte tes données pour ne rien perdre."}
+ else{bd.textContent="Sauvegardées";bd.className="cp-badge";$("cst").textContent="Ta progression est à jour dans ta dernière sauvegarde."}}
 function renderSafety(){
  var b=$("csf"),s=C.getSafety();b.textContent="";
  if(!s){b.hidden=true;return}
@@ -89,20 +114,15 @@ function renderSafety(){
 function download(text,name){
  var url=URL.createObjectURL(new Blob([text],{type:"application/json"})),a=d.createElement("a");a.href=url;a.download=name;d.body.appendChild(a);a.click();
  setTimeout(function(){URL.revokeObjectURL(url);d.body.removeChild(a)},500)}
-/* même fichier que le bouton « Exporter mes données » */
-function exportNow(){
- try{var now=new Date(),S=C.collect();S.prefs.theme=C.themeNow();var json=JSON.stringify(C.build(S,now),null,2);
-  download(json,C.fileName(now));
-  if(OK)C.wr("sa-lastbackup",now.getTime());
-  return C.fileName(now)}
- catch(e){toast("L’export a échoué : "+(e&&e.message?e.message:"erreur inconnue"),true);return null}}
-$("bex").addEventListener("click",function(){var n=exportNow();if(n){renderData();toast("Sauvegarde téléchargée : "+n)}});
+/* même fichier que le bouton « Exporter mes données » (réservé aux comptes connectés) */
+function exportNow(){var r=SA.exportNow();if(!r.ok){toast(r.error,true);return null}return r.name}
+$("bex").addEventListener("click",function(){if(!SA.requireAccount("sauvegarder ta progression"))return;var n=exportNow();if(n){renderData();toast("Sauvegarde téléchargée : "+n)}});
 
 /* ---------- import ---------- */
 function openModal(id,focusId){lastFocus=d.activeElement;$(id).hidden=false;var f=$(focusId);if(f)f.focus()}
 function closeModal(id){$(id).hidden=true;if(lastFocus&&lastFocus.focus&&d.contains(lastFocus))lastFocus.focus()}
 function closeImport(){closeModal("imd");pending=null}
-$("bim").addEventListener("click",function(){if(!OK)return toast("Stockage local indisponible.",true);$("fin").value="";$("fin").click()});
+$("bim").addEventListener("click",function(){if(!OK)return toast("Stockage local indisponible.",true);if(!SA.requireAccount("restaurer une sauvegarde"))return;$("fin").value="";$("fin").click()});
 $("fin").addEventListener("change",function(){
  var f=this.files&&this.files[0];if(!f)return;
  if(f.size>15*1024*1024){showError("Le fichier est trop volumineux (15 Mo maximum).");return}
@@ -111,6 +131,7 @@ $("fin").addEventListener("change",function(){
 function showError(msg){var b=$("imb");b.textContent="";$("imt").textContent="Restauration impossible";b.appendChild(el("div","cp-err","❌ "+msg));
  var r=el("div","row cp-left"),c=el("button","btn","Fermer");c.type="button";c.onclick=closeImport;r.appendChild(c);b.appendChild(r);pending=null;openModal("imd","imx")}
 function openImport(text,source){
+ if(!SA.current())return SA.requireAccount("restaurer une sauvegarde");
  var res=C.parse(text);if(!res.ok)return showError(res.error);
  pending={res:res,source:source};renderPreview()}
 function renderPreview(){
@@ -139,13 +160,13 @@ function askReplace(){
  ch.appendChild(choice("✅ Oui, remplacer mes données","Cette action modifie les données de cet appareil.","btn cp-del",doReplace));
  ch.appendChild(choice("Retour","Revenir à l’aperçu.","btn ghost",renderPreview));
  b.appendChild(ch)}
-function afterRestore(msg){closeImport();renderTop();renderPrefs();applyTheme(C.themeNow());fillProfileForm();renderData();toast(msg)}
+function afterRestore(msg){SA.syncProfile();closeImport();renderTop();renderPrefs();applyTheme(C.themeNow());fillProfileForm();renderData();toast(msg)}
 function doReplace(){
  if(!pending)return;
  if(!C.makeSafety("avant une restauration (remplacement)")){return showError("Impossible de créer la sauvegarde de sécurité (stockage plein ?). Rien n’a été modifié. Exporte d’abord tes données au format JSON.")}
  var ok=C.replaceWith(pending.res.state,pending.res.present);
  if(!ok)return showError("L’écriture a échoué (stockage plein ?). Tes données d’origine ont été remises en place, rien n’a été perdu.");
- afterRestore("Restauration terminée : données remplacées ✔")}
+ SA.markSaved();afterRestore("Restauration terminée : données remplacées ✔")}
 function doMerge(){
  if(!pending)return;
  if(!C.makeSafety("avant une restauration (fusion)")){return showError("Impossible de créer la sauvegarde de sécurité (stockage plein ?). Rien n’a été modifié. Exporte d’abord tes données au format JSON.")}
@@ -189,12 +210,14 @@ function lostStep(){
  ch.appendChild(lmBtn("↩️ Retour","Revenir à la question précédente.","btn ghost",openLogout));
  b.appendChild(ch)}
 function closeLogout(){closeModal("lmd")}
-function finishLogout(msg){C.logout();closeLogout();fillProfileForm();renderTop();renderData();toast(msg)}
+function finishLogout(msg){C.logout();SA.endSession();closeLogout();renderAll();toast(msg)}
 $("blo").addEventListener("click",function(){if(!OK)return toast("Stockage local indisponible.",true);openLogout()});
 $("lmx").addEventListener("click",closeLogout);$("lmd").addEventListener("click",function(e){if(e.target===this)closeLogout()});
 
 /* ---------- démarrage ---------- */
-if(!OK){$("cpw").hidden=false;["bex","bim","brs","blo"].forEach(function(i){$(i).disabled=true});Array.prototype.forEach.call(d.querySelectorAll("#compte input,#compte select,#compte .cp-sw,#compte .cp-seg button,#fprof button"),function(x){x.disabled=true})}
-ensureCreated();fillProfileForm();renderPrefs();applyTheme(C.themeNow());renderTop();renderData();
+if(!OK){$("cpw").hidden=false;["bex","bim","brs","blo","bln","bcn","bcr","bli","bcr2","bli2"].forEach(function(i){$(i).disabled=true});Array.prototype.forEach.call(d.querySelectorAll("#compte input,#compte select,#compte .cp-sw,#compte .cp-seg button,#fprof button"),function(x){x.disabled=true})}
+if(SA.current())SA.syncProfile();
+fillProfileForm();renderPrefs();applyTheme(C.themeNow());renderTop();renderAuth();renderData();
+setInterval(renderBadge,10000);
 if(location.hash){var t=$(location.hash.slice(1));if(t&&t.tagName==="DETAILS")t.open=true}
 })();
