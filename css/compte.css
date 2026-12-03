@@ -110,3 +110,19 @@
 .cp-toast.err{border-color:#ef4444}
 .cp-toast[hidden]{display:none}
 @media (max-width:520px){.cp-top{padding:1rem}.cp-avatar{width:58px;height:58px;font-size:1.6rem}.cp-opt{align-items:flex-start}.cp-body{padding-inline:.9rem}}
+
+/* comptes : photo, verrouillage, badge neutre */
+#compte [hidden]{display:none!important}
+.cp-avatar{overflow:hidden}
+.cp-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.cp-avs{width:76px;height:76px;font-size:1.9rem}
+.cp-ph{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.cp-phb{margin-top:0}
+.cp-n0{margin:.5rem 0 0}
+.cp-badge.off{color:var(--muted);border-color:var(--line);background:color-mix(in srgb,var(--bg) 60%,transparent)}
+.cp-grid input:disabled{opacity:.65;cursor:not-allowed}
+.cp-cta{margin-top:.9rem}
+.cp-locked .cp-st small{color:#f59e0b}
+.cp-locked{opacity:.85}
+#fprof .cp-grid{margin-top:.9rem}
+#fprof .cp-n0+.cp-grid,#fprof .cp-grid+.cp-n0{margin-top:.9rem}
