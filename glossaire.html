@@ -6,6 +6,7 @@
 <title>SysAdmin Academy · Glossaire et ports</title>
 <link rel="stylesheet" href="css/style.css">
 <script src="js/common.js"></script>
+<script src="js/compte-core.js"></script><script src="js/session.js"></script>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -19,13 +20,13 @@
   <div class="hero">
     <div class="bigico" aria-hidden="true">📖</div>
     <h1>Glossaire &amp; ports</h1>
-    <p class="sub">136 sigles, 193 définitions et 24 ports à connaître pour le BTS</p>
+    <p class="sub">177 sigles, 282 définitions et 32 ports à connaître pour le BTS</p>
     <div class="row"><a class="btn" href="#glossaire">📖 Glossaire</a><a class="btn alt" href="#definitions">📚 Définitions</a><a class="btn" href="#ports">🔌 Ports courants</a><a class="btn alt" href="flashcards.html">🃏 Flashcards</a></div>
     <div class="srch"><input id="q" type="search" placeholder="🔍 Filtrer (VLAN, 443, ssh…)" aria-label="Filtrer"><p class="sub" id="qn"></p></div>
   </div>
-  <section class="on" id="glossaire"><h2><span>📖 Glossaire des sigles</span><em class="pill">136 sigles</em></h2><p class="sub">👆 Clique sur une carte pour voir dans quels cours le terme apparaît</p><div class="gg" id="gl"></div></section>
+  <section class="on" id="glossaire"><h2><span>📖 Glossaire des sigles</span><em class="pill">177 sigles</em></h2><p class="sub">👆 Clique sur une carte pour voir dans quels cours le terme apparaît</p><div class="gg" id="gl"></div></section>
   <section class="on" id="definitions"><h2><span>📚 Définitions par matière</span><em class="pill" id="dn"></em></h2><p class="sub">Choisis une matière, puis clique sur un mot pour voir les cours où il apparaît</p><div class="dsel"><label for="mat">Matière</label><select id="mat"><option value="sisr">🛡️ SISR</option><option value="cejm">⚖️ CEJM</option><option value="mathinfo">🧮 Maths pour l’informatique</option><option value="mathapp">📐 Maths approfondies</option></select></div><div class="gg" id="df"></div></section>
-  <section class="on" id="ports"><h2><span>🔌 Ports courants</span><em class="pill">24 ports</em></h2><p class="sub">👆 Clique sur un port pour ouvrir sa fiche</p><div class="dsel"><label for="pf">Protocole</label><select id="pf"><option value="">Tous les protocoles</option><option value="TCP">TCP</option><option value="TCP / UDP">TCP et UDP</option><option value="UDP">UDP</option></select></div><div class="tbl"><table><thead><tr><th>Port</th><th>Protocole</th><th>Service</th><th>À retenir</th></tr></thead><tbody id="pt"></tbody></table></div></section>
+  <section class="on" id="ports"><h2><span>🔌 Ports courants</span><em class="pill">32 ports</em></h2><p class="sub">👆 Clique sur un port pour ouvrir sa fiche</p><div class="dsel"><label for="pf">Protocole</label><select id="pf"><option value="">Tous les protocoles</option><option value="TCP">TCP</option><option value="TCP / UDP">TCP et UDP</option><option value="UDP">UDP</option></select></div><div class="tbl"><table><thead><tr><th>Port</th><th>Protocole</th><th>Service</th><th>À retenir</th></tr></thead><tbody id="pt"></tbody></table></div></section>
 <div class="modal" id="md" hidden><div class="mp" role="dialog" aria-modal="true" aria-labelledby="mt"><button type="button" class="mx" id="mx" aria-label="Fermer">✕</button><h3 id="mt"></h3><p class="mn" id="mn"></p><p class="mdf" id="mdf"></p><div id="ml"></div></div></div>
 <div class="modal" id="pmd" hidden><div class="mp" role="dialog" aria-modal="true" aria-label="Fiche du port"><button type="button" class="mx" id="pmx" aria-label="Fermer">✕</button><div id="pmb"></div></div></div>
 </main>

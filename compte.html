@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/compte.css">
 <script src="js/common.js"></script>
+<script src="js/compte-core.js"></script><script src="js/session.js"></script>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -22,16 +23,21 @@
 
     <div class="cp-top">
       <div class="cp-id">
-        <div class="cp-avatar" id="cav" aria-hidden="true">É</div>
+        <div class="cp-avatar" id="cav" aria-hidden="true">👤</div>
         <div class="cp-tt"><h1>Mon compte</h1><p class="sub">Gérer mon espace personnel</p></div>
-        <span class="cp-badge" title="Aucun compte n’est nécessaire : tout reste dans ce navigateur">Local</span>
+        <span class="cp-badge off" id="cbg" title="Un compte est facultatif : tout reste dans ce navigateur">Non connecté</span>
       </div>
       <div class="cp-card">
         <small class="cp-lab">MON PROFIL</small>
         <b class="cp-name" id="cnm">Mon espace étudiant</b>
-        <span class="cp-meta" id="cmt">Profil à compléter</span>
+        <span class="cp-meta" id="cmt">Aucun compte (facultatif)</span>
+        <div class="row cp-left cp-cta" id="ccta">
+          <button type="button" class="btn" id="bcr">✨ Créer mon compte</button>
+          <button type="button" class="btn alt" id="bli">🔑 Me connecter</button>
+          <button type="button" class="btn alt" id="bed" hidden>✏️ Modifier mon profil</button>
+        </div>
         <hr>
-        <div class="cp-kv"><span>Espace créé le</span><b id="ccr">—</b></div>
+        <div class="cp-kv"><span id="ccl">Espace créé le</span><b id="ccr">—</b></div>
         <div class="cp-kv"><span>Dernière activité</span><b id="cla">—</b></div>
       </div>
     </div>
@@ -39,18 +45,31 @@
     <h2><span>⚙️ Préférences</span></h2>
     <div class="cp-list">
       <details class="cp-row" id="dprof">
-        <summary><span class="cp-ic">👤</span><span class="cp-st"><b>Informations personnelles</b><small>Nom, prénom, formation</small></span><i class="cp-chev" aria-hidden="true"></i></summary>
-        <form class="cp-body" id="fprof" autocomplete="off" novalidate>
-          <p class="sub">Tout est facultatif. Ces informations restent sur cet appareil.</p>
-          <div class="cp-grid">
-            <label>Prénom<input id="ppre" type="text" maxlength="60" placeholder="Facultatif"></label>
-            <label>Nom<input id="pnom" type="text" maxlength="60" placeholder="Facultatif"></label>
-            <label>Formation<input id="pfor" type="text" maxlength="60" list="lfor" placeholder="Ex. : BTS SIO"><datalist id="lfor"><option value="BTS SIO"><option value="BTS CIEL"><option value="Autre formation"></datalist></label>
-            <label>Option du BTS<select id="popt"><option value="">Non renseignée</option><option>SISR</option><option>SLAM</option><option>Autre</option></select></label>
-            <label>Année de formation<select id="pann"><option value="">Non renseignée</option><option>1re année</option><option>2e année</option><option>Autre</option></select></label>
+        <summary><span class="cp-ic">👤</span><span class="cp-st"><b>Informations personnelles</b><small>Nom, prénom, année, photo de profil</small></span><i class="cp-chev" aria-hidden="true"></i></summary>
+        <div class="cp-body">
+          <div id="pout">
+            <p class="sub">Tu n’as pas de compte. C’est facultatif : un compte te permet de sauvegarder et de restaurer ta progression.</p>
+            <div class="row cp-left"><button type="button" class="btn" id="bcr2">✨ Créer mon compte</button><button type="button" class="btn alt" id="bli2">🔑 Me connecter</button></div>
           </div>
-          <div class="row cp-left"><button class="btn" type="submit">💾 Enregistrer</button><button class="btn alt" type="button" id="pclr">Effacer mon profil</button></div>
-        </form>
+          <form id="fprof" autocomplete="off" novalidate hidden>
+            <p class="sub">Ces informations restent sur cet appareil.</p>
+            <div class="cp-ph">
+              <div class="cp-avatar cp-avs" id="pav" aria-hidden="true">?</div>
+              <div class="row cp-left cp-phb"><button type="button" class="btn alt" id="pph">📷 Changer la photo</button><button type="button" class="btn alt" id="prm">Retirer la photo</button></div>
+              <input type="file" id="pfi" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+            </div>
+            <p class="cp-note cp-n0">Sans photo, tes initiales (première lettre du prénom et du nom) s’affichent.</p>
+            <div class="cp-grid">
+              <label>Prénom<input id="ppre" type="text" maxlength="60" required></label>
+              <label>Nom<input id="pnom" type="text" maxlength="60" required></label>
+              <label>Année de BTS<select id="pann"><option>1re année</option><option>2e année</option></select></label>
+              <label>Type de BTS<input id="pfor" type="text" value="BTS SIO" disabled></label>
+              <label>Spécialité<input id="popt" type="text" value="SISR" disabled></label>
+            </div>
+            <p class="cp-note cp-n0">Le BTS SIO option SISR est le seul choix possible : ces champs ne sont pas modifiables.</p>
+            <div class="row cp-left"><button class="btn" type="submit">💾 Enregistrer</button><button class="btn alt" type="button" id="pdel">🗑️ Supprimer mon compte</button></div>
+          </form>
+        </div>
       </details>
 
       <details class="cp-row" id="dapp">
@@ -96,8 +115,8 @@
       <h4>Principales données enregistrées</h4>
       <div class="cp-counts" id="ccn"></div>
       <div class="cp-acts">
-        <button type="button" class="cp-act" id="bex"><span class="cp-ai" aria-hidden="true">⬇️</span><span class="cp-st"><b>Exporter mes données</b><small>Télécharger une sauvegarde JSON</small></span><i class="cp-chev" aria-hidden="true"></i></button>
-        <button type="button" class="cp-act" id="bim"><span class="cp-ai" aria-hidden="true">⬆️</span><span class="cp-st"><b>Restaurer une sauvegarde</b><small>Importer un fichier JSON</small></span><i class="cp-chev" aria-hidden="true"></i></button>
+        <button type="button" class="cp-act" id="bex"><span class="cp-ai" aria-hidden="true">⬇️</span><span class="cp-st"><b>Exporter mes données</b><small id="sbx">Télécharger une sauvegarde JSON</small></span><i class="cp-chev" aria-hidden="true"></i></button>
+        <button type="button" class="cp-act" id="bim"><span class="cp-ai" aria-hidden="true">⬆️</span><span class="cp-st"><b>Restaurer une sauvegarde</b><small id="sbi">Importer un fichier JSON</small></span><i class="cp-chev" aria-hidden="true"></i></button>
         <input type="file" id="fin" accept=".json,application/json" hidden>
       </div>
       <div class="cp-safe" id="csf" hidden></div>
@@ -105,7 +124,12 @@
     </div>
 
     <h2><span>🚪 Session</span></h2>
-    <div class="cp-box cp-danger">
+    <div class="cp-box" id="sout">
+      <button type="button" class="cp-act" id="bln"><span class="cp-ai" aria-hidden="true">🔑</span><span class="cp-st"><b>Se connecter</b><small>Entrer mon prénom et mon nom</small></span><i class="cp-chev" aria-hidden="true"></i></button>
+      <button type="button" class="cp-act" id="bcn"><span class="cp-ai" aria-hidden="true">✨</span><span class="cp-st"><b>Créer un compte</b><small>Prénom, nom et année de BTS</small></span><i class="cp-chev" aria-hidden="true"></i></button>
+      <p class="cp-note">Tu n’es pas connecté·e. Sans compte, tu peux utiliser le site, mais tu ne peux ni sauvegarder ni restaurer ta progression.</p>
+    </div>
+    <div class="cp-box cp-danger" id="sin" hidden>
       <button type="button" class="cp-act cp-bad" id="blo"><span class="cp-ai" aria-hidden="true">🚪</span><span class="cp-st"><b>Déconnexion</b><small>Quitter cet espace et effacer les données de cet appareil</small></span><i class="cp-chev" aria-hidden="true"></i></button>
       <p class="cp-note">Avant de te déconnecter, tu pourras télécharger une sauvegarde de ta progression pour la retrouver plus tard avec « Restaurer une sauvegarde ».</p>
     </div>
@@ -127,6 +151,6 @@
     <label class="cp-conf">Pour confirmer, tape <code>REINITIALISER</code><input id="rmi" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
     <div class="row cp-left"><button type="button" class="btn alt" id="rmn">Annuler</button><button type="button" class="btn cp-del" id="rmo" disabled>🗑️ Réinitialiser</button></div></div></div>
 <div class="cp-toast" id="cto" role="status" aria-live="polite" hidden></div>
-<script src="js/bg.js"></script><script src="js/compte-core.js"></script><script src="js/compte.js"></script>
+<script src="js/bg.js"></script><script src="js/compte.js"></script>
 </body>
 </html>

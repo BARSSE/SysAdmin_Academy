@@ -6,6 +6,7 @@
 <title>SysAdmin Academy · Flashcards</title>
 <link rel="stylesheet" href="css/style.css">
 <script src="js/common.js"></script>
+<script src="js/compte-core.js"></script><script src="js/session.js"></script>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -19,10 +20,11 @@
   <div class="hero">
     <div class="bigico" aria-hidden="true">🃏</div>
     <h1>Flashcards</h1>
-    <p class="sub">381 cartes : clique sur la carte pour la retourner</p>
-    <div class="chips"><button class="chip" data-id="sig" aria-pressed="true"><span class="ci">📖</span><b>Définitions</b><small>329 cartes</small></button><button class="chip" data-id="por" aria-pressed="false"><span class="ci">🔌</span><b>Ports</b><small>24 cartes</small></button><button class="chip" data-id="cmd" aria-pressed="false"><span class="ci">⌨️</span><b>Commandes</b><small>28 cartes</small></button><button class="chip" data-id="all" aria-pressed="false"><span class="ci">🎲</span><b>Tout</b><small>381 cartes</small></button></div>
+    <p class="sub">566 cartes : clique sur la carte pour la retourner</p>
+    <div class="yrsel" id="fcy" role="group" aria-label="Choisir l’année des notions"><button type="button" data-y="1" aria-pressed="false">1<sup>re</sup> année</button><button type="button" data-y="2" aria-pressed="false">2<sup>e</sup> année</button><button type="button" data-y="all" aria-pressed="true">Les deux</button></div>
+    <div class="chips"><button class="chip" data-id="sig" aria-pressed="true"><span class="ci">📖</span><b>Définitions</b><small>459 cartes</small></button><button class="chip" data-id="por" aria-pressed="false"><span class="ci">🔌</span><b>Ports</b><small>32 cartes</small></button><button class="chip" data-id="cmd" aria-pressed="false"><span class="ci">⌨️</span><b>Commandes</b><small>75 cartes</small></button><button class="chip" data-id="all" aria-pressed="false"><span class="ci">🎲</span><b>Tout</b><small>566 cartes</small></button></div>
   </div>
-  <div class="fcw"><div class="fc" id="fc"><div class="in"><div class="f" id="fq"></div><div class="b" id="fa"></div></div></div>
+  <div class="fcw"><div class="fc" id="fc"><div class="in"><span class="fyb" id="fqy" hidden></span><div class="f" id="fq"></div><div class="b" id="fa"></div></div></div>
   <div class="bar"><i id="pb"></i></div><p class="sub center" id="cnt"></p>
   <div class="row"><button class="btn" id="pv">← Précédente</button><button class="btn alt" id="fl">🔄 Retourner</button><button class="btn" id="nx">Suivante →</button><button class="btn alt" id="sh">🔀 Mélanger</button></div>
   <div class="row"><button class="btn" id="ok">✓ Je la savais</button><button class="btn alt" id="ko">✗ À revoir</button></div></div>
