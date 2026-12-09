@@ -3,7 +3,7 @@
 window.SASession=(function(){
 var C=window.CompteCore,d=document;
 var AK="sa-accounts",SK="sa-session",SIG="sa-savesig",ANNEES=["1re année","2e année"];
-var uid=0,mods=[],leaveOK=false,navInternal=false,navT=0,leaveT=0,leaveBox=null,toastT=0;
+var uid=0,mods=[],leaveOK=false,navInternal=false,navT=0,toastT=0;
 
 /* ---------- utilitaires ---------- */
 function lget(k){try{var s=localStorage.getItem(k);return s===null?null:JSON.parse(s)}catch(e){return null}}
@@ -229,40 +229,9 @@ function requireAccount(what){if(current())return true;authRequired(what);return
 function needsWarn(){
  if(leaveOK||!C.available())return false;
  return current()?isUnsaved():hasProgress()}
-function giveUp(href){
- leaveOK=true;
- if(href){location.href=href;return}
- try{window.close()}catch(e){}
- setTimeout(function(){toast("Avertissement désactivé : tu peux fermer l’onglet quand tu veux.")},300)}
-function showLeave(href){
- if(leaveBox&&leaveBox.root.parentNode)return;
- var acc=current();
- if(!acc&&!hasProgress())return;
- if(acc&&!isUnsaved())return;
- var m=modal(acc?"Progression non sauvegardée ⚠️":"Tu n’es pas connecté·e ⚠️",{onDismiss:function(){}});leaveBox=m;
- var ch=el("div","sa-choices");
- if(acc){
-  var lb=C.rd("sa-lastbackup");
-  m.body.appendChild(el("div","sa-wrn","Si tu quittes maintenant, tu perdras toute ta progression depuis ta dernière sauvegarde."));
-  m.body.appendChild(el("p","sa-info",typeof lb==="number"?"Dernière sauvegarde : "+fmt(lb)+".":"Tu n’as encore jamais sauvegardé ta progression."));
-  ch.appendChild(btn("💾 Sauvegarder ma progression","Télécharger le fichier JSON, puis quitter tranquille.","",function(){
-   var r=exportNow();if(!r.ok)return toast(r.error,true);
-   m.close();toast("Sauvegarde téléchargée ✔ ("+r.name+"). Tu peux maintenant quitter la page.")}));
-  ch.appendChild(btn("🚪 Quitter quand même","Ma progression depuis la dernière sauvegarde sera perdue.","sa-danger",function(){m.close();giveUp(href)}));
- }else{
-  m.body.appendChild(el("div","sa-wrn","Si tu ne te connectes pas ou ne crées pas de compte, ta progression sera perdue."));
-  m.body.appendChild(el("p","sa-info","Avec un compte, tu peux sauvegarder ta progression dans un fichier et la restaurer plus tard."));
-  ch.appendChild(btn("🔑 Me connecter","Entrer mon prénom et mon nom.","",function(){m.close();openLogin()}));
-  ch.appendChild(btn("✨ Créer un compte","Prénom, nom et année de BTS.","alt",function(){m.close();openCreate()}));
-  ch.appendChild(btn("🚪 Partir quand même","Ma progression sera perdue.","sa-danger",function(){m.close();giveUp(href)}));
- }
- m.body.appendChild(ch)}
-
 addEventListener("beforeunload",function(e){
  if(navInternal||!needsWarn())return;
  e.preventDefault();e.returnValue="";
- /* si l'utilisateur reste sur la page (il refuse la boîte du navigateur), on affiche notre fenêtre */
- clearTimeout(leaveT);leaveT=setTimeout(function(){showLeave()},350);
  return""});
 d.addEventListener("click",function(e){
  var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;
@@ -270,9 +239,7 @@ d.addEventListener("click",function(e){
  var h=a.getAttribute("href");if(!h||h.charAt(0)==="#"||/^(mailto:|tel:|javascript:)/i.test(h))return;
  var internal=true;
  try{var u=new URL(a.href,location.href);internal=u.origin===location.origin||(u.protocol==="file:"&&location.protocol==="file:")}catch(x){}
- if(internal){navInternal=true;clearTimeout(navT);navT=setTimeout(function(){navInternal=false},2000);return}
- if(!needsWarn())return;
- e.preventDefault();showLeave(a.href)},true);
+ if(internal){navInternal=true;clearTimeout(navT);navT=setTimeout(function(){navInternal=false},2000)}},true);
 
 return{current:current,createAccount:createAccount,login:login,update:updateAccount,endSession:endSession,removeAccount:removeAccount,syncProfile:syncProfile,
  avatar:avatar,initials:initials,readPhoto:readPhoto,ANNEES:ANNEES,
