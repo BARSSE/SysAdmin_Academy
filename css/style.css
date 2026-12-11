@@ -801,3 +801,87 @@ html[data-bg="off"] #bg{display:none}
 .thc:disabled{opacity:.35;cursor:not-allowed}
 .qcfg .row{margin-top:.8rem;justify-content:flex-start}
 .qtag{margin:.2rem 0 .4rem;font-size:.8rem;color:var(--muted)}
+
+/* ===== accueil : grand logo, radar, séquence d'intro (index.html) ===== */
+.hm{display:grid;grid-template-columns:65fr 35fr;gap:1.2rem;align-items:stretch;margin:0 auto 1.4rem;text-align:left}
+.hm>*{min-width:0}
+.hm-logo{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;border:1px solid #38BDF859;box-shadow:0 10px 30px #101D3240}
+.brand{background:#E5EDF7;padding:clamp(.5rem,2.2vw,1.2rem) clamp(.8rem,3vw,1.8rem);flex:1;display:flex;align-items:center}
+.brand-stage{position:relative;width:100%;aspect-ratio:1536/623;overflow:hidden}
+.brand-img{display:block;width:100%;height:100%}
+.fx{position:absolute;inset:0;pointer-events:none;opacity:0;box-sizing:border-box}
+.ghost{-webkit-mask:url("../img/logo-sysadmin-academy.svg") center/100% 100% no-repeat;mask:url("../img/logo-sysadmin-academy.svg") center/100% 100% no-repeat}
+.g1{background:#38BDF8}.g2{background:#2DD4BF}
+.rows{background:repeating-linear-gradient(to bottom,#E5EDF7d9 0 2px,#E5EDF700 2px 4px),repeating-linear-gradient(to right,#E5EDF7d9 0 2px,#E5EDF700 2px 4px)}
+.beam{background:linear-gradient(to bottom,#38BDF800 65%,#38BDF840 100%);border-bottom:2px solid #38BDF8;box-shadow:0 2px 12px #38BDF899;transform:translateY(-100%)}
+.boot{margin:0;display:grid;align-items:center;justify-items:center;min-height:2.7rem;padding:.65rem 1rem;background:#101D32;border-top:1px solid #38BDF859;color:#2DD4BF;font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:clamp(.56rem,1.9vw,.74rem);letter-spacing:.05em;text-align:center}
+.boot>span{grid-area:1/1}
+.boot-init{display:none;color:#38BDF8;white-space:nowrap}
+.boot-ok{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem .65rem}
+.boot-ok b{--d:0s;font-weight:500;display:inline-flex;align-items:center;gap:.4rem}
+.boot-ok b::before{content:"";flex:none;width:.5em;height:.5em;border-radius:50%;background:#2DD4BF;box-shadow:0 0 6px #2DD4BF99}
+.boot-ok i{font-style:normal;color:#38BDF8;opacity:.7}
+.hm-radar{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;padding:1rem;background:#101D32;border:1px solid #38BDF859;border-radius:18px;box-shadow:0 10px 30px #101D3240}
+.hm-radar .radar{width:min(100%,270px);height:auto;aspect-ratio:1;margin:0 auto}
+.hm-radar .scan{margin:0;font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.welcome{margin:.2rem 0 .6rem}
+.welcome h1{font-family:"Space Grotesk",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:-.01em}
+.welcome .sub{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;margin:.2rem 0 .6rem}
+html.intro-done .fx{display:none}
+@media(max-width:900px){
+  .hm{grid-template-columns:1fr;gap:1rem}
+  .hm-radar{justify-self:center;width:min(100%,340px)}
+}
+@media(max-width:560px){.boot-ok i{display:none}.boot-ok{flex-direction:column;align-items:center;gap:.3rem}}
+
+/* séquence d'intro : uniquement quand html.intro est posé par js/intro.js */
+@keyframes hmIn{from{opacity:0}}
+@keyframes hmFade{from{opacity:0}}
+@keyframes hmUp{from{opacity:0;transform:translateY(8px)}}
+@keyframes hmRev{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes hmBeam{0%{opacity:1;transform:translateY(-100%)}99%{opacity:1}100%{opacity:0;transform:translateY(0)}}
+@keyframes hmRows{from{opacity:.95}to{opacity:0}}
+@keyframes hmG1{0%,100%{opacity:0}
+  10%{opacity:.85;transform:translateX(-4px);clip-path:inset(12% 0 62% 0)}
+  28%{opacity:0}
+  42%{opacity:.8;transform:translateX(3px);clip-path:inset(55% 0 18% 0)}
+  58%{opacity:0}
+  72%{opacity:.7;transform:translateX(-2px);clip-path:inset(30% 0 40% 0)}
+  86%{opacity:0}}
+@keyframes hmG2{0%,100%{opacity:0}
+  16%{opacity:.8;transform:translateX(4px);clip-path:inset(40% 0 35% 0)}
+  34%{opacity:0}
+  48%{opacity:.75;transform:translateX(-3px);clip-path:inset(8% 0 70% 0)}
+  64%{opacity:0}
+  78%{opacity:.7;transform:translateX(2px);clip-path:inset(65% 0 10% 0)}
+  92%{opacity:0}}
+@keyframes hmInit{0%{opacity:1;clip-path:inset(0 100% 0 0);animation-timing-function:steps(28,end)}
+  45%{clip-path:inset(0 0 0 0)}
+  92%{opacity:1}
+  100%{opacity:0;clip-path:inset(0 0 0 0)}}
+@keyframes hmLit{from{opacity:0;transform:translateY(3px)}}
+@keyframes hmDot{0%{background:#38BDF8;box-shadow:0 0 12px #38BDF8}100%{background:#2DD4BF;box-shadow:0 0 6px #2DD4BF99}}
+
+html.intro .brand{animation:hmIn .3s ease-out both}
+html.intro .brand-img{animation:hmRev 1.4s steps(30,end) .15s both}
+html.intro .beam{animation:hmBeam 1.4s linear .15s both}
+html.intro .rows{animation:hmRows 1.3s steps(7,end) .3s both}
+html.intro .g1{animation:hmG1 .45s steps(1,end) 1.6s both}
+html.intro .g2{animation:hmG2 .45s steps(1,end) 1.62s both}
+html.intro .boot-init{display:block;animation:hmInit 1.6s linear .1s both}
+html.intro .boot-ok b{animation:hmLit .35s ease-out both;animation-delay:var(--d)}
+html.intro .boot-ok b::before{animation:hmDot .7s ease-out both;animation-delay:var(--d)}
+html.intro .boot-ok i{animation:hmLit .3s ease-out both}
+html.intro .boot-ok b:nth-of-type(1){--d:1.7s}
+html.intro .boot-ok b:nth-of-type(2){--d:1.95s}
+html.intro .boot-ok b:nth-of-type(3){--d:2.2s}
+html.intro .boot-ok i:nth-of-type(1){animation-delay:1.8s}
+html.intro .boot-ok i:nth-of-type(2){animation-delay:2.05s}
+html.intro .hm-radar{animation:hmFade .6s ease-out 1.6s backwards}
+html.intro .welcome{animation:hmUp .6s ease-out 2s backwards}
+html.intro .term{animation:hmFade .5s ease-out 2.3s backwards}
+html.intro .bigbtn:nth-child(1){animation-delay:2.35s}
+html.intro .bigbtn:nth-child(2){animation-delay:2.5s}
+html.intro .bigbtn:nth-child(3){animation-delay:2.65s}
+html.intro .chips{animation:hmFade .5s ease-out 2.8s backwards}
+html.intro .stats{animation:hmFade .5s ease-out 2.95s backwards}
