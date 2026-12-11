@@ -4,8 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SysAdmin Academy · Accueil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <script src="js/common.js"></script>
+<script src="js/intro.js"></script>
 <script src="js/compte-core.js"></script><script src="js/session.js"></script>
 </head>
 <body>
@@ -18,10 +22,31 @@
 </header>
 <main>
   <div class="hero">
-    <svg class="radar" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="sw" gradientUnits="userSpaceOnUse" x1="100" y1="0" x2="13" y2="0"><stop offset="0" stop-color="#10b981" stop-opacity=".65"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></linearGradient></defs><circle class="rim" cx="100" cy="100" r="94"/><circle class="r" cx="100" cy="100" r="64"/><circle class="r" cx="100" cy="100" r="34"/><path class="r" d="M100 6v188M6 100h188"/><g class="sweep"><path d="M100 100L100 6A94 94 0 0 0 13 63.4Z" fill="url(#sw)"/><line x1="100" y1="100" x2="100" y2="6" stroke="#10b981" stroke-width="2"/></g><circle class="dot" cx="146.0" cy="61.4" r="2.6"/><circle class="blip" cx="146.0" cy="61.4" r="3" style="animation-delay:0.50s"/><text x="152.0" y="56.4" style="animation-delay:0.50s">ssh</text><circle class="dot" cx="134.5" cy="128.9" r="2.6"/><circle class="blip" cx="134.5" cy="128.9" r="3" style="animation-delay:1.30s"/><text x="140.5" y="123.9" style="animation-delay:1.30s">dns</text><circle class="dot" cx="59.8" cy="157.3" r="2.6"/><circle class="blip" cx="59.8" cy="157.3" r="3" style="animation-delay:2.15s"/><text x="53.8" y="152.3" text-anchor="end" style="animation-delay:2.15s">dhcp</text><circle class="dot" cx="52.4" cy="72.5" r="2.6"/><circle class="blip" cx="52.4" cy="72.5" r="3" style="animation-delay:3.00s"/><text x="46.4" y="67.5" text-anchor="end" style="animation-delay:3.00s">smtp</text></svg>
-    <p class="scan">scan du réseau en cours…</p>
-    <h1>Révise ton BTS SIO</h1>
-    <p class="sub">Fiches mémo et exercices · option SISR · 1<sup>re</sup> et 2<sup>e</sup> année</p>
+    <section class="hm" aria-label="SysAdmin Academy">
+      <div class="hm-logo">
+        <div class="brand">
+          <div class="brand-stage">
+            <img class="brand-img" src="img/logo-sysadmin-academy.svg" width="1536" height="623" decoding="async" fetchpriority="high" alt="SysAdmin Academy — Solutions d’Infrastructure | Systèmes et Réseaux | BTS SIO">
+            <span class="fx ghost g1" aria-hidden="true"></span>
+            <span class="fx ghost g2" aria-hidden="true"></span>
+            <span class="fx rows" aria-hidden="true"></span>
+            <span class="fx beam" aria-hidden="true"></span>
+          </div>
+        </div>
+        <p class="boot">
+          <span class="boot-init" aria-hidden="true">INITIALISATION DU SYSTÈME...</span>
+          <span class="boot-ok"><b>INFRASTRUCTURE INITIALISÉE</b><i aria-hidden="true">—</i><b>RÉSEAU OPÉRATIONNEL</b><i aria-hidden="true">—</i><b>ACADEMY ONLINE</b></span>
+        </p>
+      </div>
+      <div class="hm-radar">
+        <svg class="radar" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="sw" gradientUnits="userSpaceOnUse" x1="100" y1="0" x2="13" y2="0"><stop offset="0" stop-color="#10b981" stop-opacity=".65"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></linearGradient></defs><circle class="rim" cx="100" cy="100" r="94"/><circle class="r" cx="100" cy="100" r="64"/><circle class="r" cx="100" cy="100" r="34"/><path class="r" d="M100 6v188M6 100h188"/><g class="sweep"><path d="M100 100L100 6A94 94 0 0 0 13 63.4Z" fill="url(#sw)"/><line x1="100" y1="100" x2="100" y2="6" stroke="#10b981" stroke-width="2"/></g><circle class="dot" cx="146.0" cy="61.4" r="2.6"/><circle class="blip" cx="146.0" cy="61.4" r="3" style="animation-delay:0.50s"/><text x="152.0" y="56.4" style="animation-delay:0.50s">ssh</text><circle class="dot" cx="134.5" cy="128.9" r="2.6"/><circle class="blip" cx="134.5" cy="128.9" r="3" style="animation-delay:1.30s"/><text x="140.5" y="123.9" style="animation-delay:1.30s">dns</text><circle class="dot" cx="59.8" cy="157.3" r="2.6"/><circle class="blip" cx="59.8" cy="157.3" r="3" style="animation-delay:2.15s"/><text x="53.8" y="152.3" text-anchor="end" style="animation-delay:2.15s">dhcp</text><circle class="dot" cx="52.4" cy="72.5" r="2.6"/><circle class="blip" cx="52.4" cy="72.5" r="3" style="animation-delay:3.00s"/><text x="46.4" y="67.5" text-anchor="end" style="animation-delay:3.00s">smtp</text></svg>
+        <p class="scan">scan du réseau en cours…</p>
+      </div>
+    </section>
+    <div class="welcome">
+      <h1>Révise ton BTS SIO</h1>
+      <p class="sub">Ton espace de révision pour le BTS SIO, option SISR.</p>
+    </div>
     <div class="term">$ <span id="tt"></span><i></i></div>
     <div class="cta">
       <a class="bigbtn" href="cours.html"><span class="shine"></span><span class="ico">📚</span><b>Accéder aux cours</b><small>Tes fiches mémo, classées par section</small><span class="badge">64 fiches mémo</span><span class="go">Ouvrir <i>→</i></span></a>
