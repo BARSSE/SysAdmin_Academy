@@ -13,11 +13,11 @@ addEventListener("scroll",function(){u.classList.toggle("show",scrollY>400)},{pa
 if(window.BG&&BG.refresh)BG.refresh()})})();
 
 (function(){var d=document;
-var PG=[["index.html","🏠","Accueil"],["cours.html","📚","Cours"],["exercices.html","🧪","Exercices"],["infos.html","🎓","Infos BTS"],["flashcards.html","🃏","Flashcards"],["glossaire.html","📖","Glossaire et ports"],["liens.html","🔗","Liens utiles"],["progression.html","📈","Ma progression"],["compte.html","👤","Mon compte"]];
+var PG=[["index.html","🏠","Accueil"],["cours.html","📚","Cours"],["exercices.html","🧪","Exercices"],["infos.html","🎓","Infos BTS"],["flashcards.html","🃏","Flashcards"],["glossaire.html","📖","Glossaire et ports"],["liens.html","🔗","Liens utiles"],["progression.html","📈","Ma progression"],["compte.html","👤","Mon compte"],["à-propos.html","💡","À propos"]];
 d.addEventListener("DOMContentLoaded",function(){
 var top=d.querySelector("header .top");if(!top)return;
 var old=d.querySelector("header .nav");if(old)old.parentNode.removeChild(old);
-var cur=(location.pathname.split("/").pop()||"index.html");
+var cur=decodeURIComponent(location.pathname.split("/").pop()||"index.html").normalize("NFC");
 var mb=d.createElement("button");mb.type="button";mb.className="menubtn";mb.setAttribute("aria-label","Ouvrir le menu");mb.setAttribute("aria-expanded","false");mb.innerHTML="<span></span><span></span><span></span>";
 var lg=top.querySelector("a"),hl=d.createElement("div");hl.className="hl";top.insertBefore(hl,top.firstChild);hl.appendChild(mb);if(lg)hl.appendChild(lg);
 var ov=d.createElement("div");ov.className="dov";
