@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SysAdmin Academy · À propos</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+:root{--holo:45,212,191;--holo2:96,165,250}
+#bg{opacity:1}
+.ap{display:grid;gap:1.4rem}
+.ap h1{text-align:center}
+.carte{background:color-mix(in srgb,var(--panel) 86%,transparent);border:1px solid var(--line);border-radius:16px;padding:clamp(1.1rem,4vw,2rem);backdrop-filter:blur(6px);box-shadow:0 0 30px rgba(var(--holo),.12)}
+.portrait{margin:0 auto;width:min(380px,100%);padding:3px;border-radius:20px;background:linear-gradient(135deg,var(--violet),var(--blue),var(--em));box-shadow:0 0 34px rgba(var(--holo),.35);animation:vol 7s ease-in-out infinite}
+.portrait img{display:block;width:100%;height:auto;border-radius:17px}
+@keyframes vol{50%{transform:translateY(-7px);box-shadow:0 0 52px rgba(var(--holo),.5)}}
+.carte p{max-width:68ch;margin:0 auto 1rem;line-height:1.75}
+.carte p:last-child{margin-bottom:0}
+.carte h2{margin:0 auto 1rem;max-width:68ch}
+blockquote{max-width:60ch;margin:1.2rem auto;padding:.8rem 1.1rem;border-left:3px solid var(--em);font-style:italic}
+.retour{text-align:center}
+.fleches{display:block;font-size:1.3rem;letter-spacing:.2em;margin:.5rem 0}
+.formlien{display:inline-block;padding:.85rem 1.3rem;border:1px solid var(--em);border-radius:12px;color:var(--text);font-weight:700;text-decoration:none;box-shadow:0 0 0 0 rgba(var(--holo),.5);animation:onde 2.4s ease-out infinite}
+.formlien:hover,.formlien:focus-visible{background:linear-gradient(90deg,#8b5cf633,#10b98133)}
+@keyframes onde{70%,100%{box-shadow:0 0 0 14px rgba(var(--holo),0)}}
+@media (prefers-reduced-motion:reduce){.portrait,.formlien{animation:none}}
+</style>
+<script src="js/common.js"></script>
+<script src="js/compte-core.js"></script><script src="js/session.js"></script>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header>
+  <div class="top">
+    <a href="index.html" aria-label="Accueil"><img class="logo" src="img/logo-texte.png" alt="SysAdmin Academy"></a>
+    <div class="tools"></div>
+  </div>
+</header>
+<main class="ap">
+  <h1>À propos du site</h1>
+  <figure class="portrait"><img src="img/aurelie-barsse.jpg" width="1024" height="1024" alt="Avatar d’Aurélie Barsse dans une salle serveurs, un crayon à la main, avec un gilet SysAdmin Academy"></figure>
+  <section class="carte">
+    <h2>L’histoire du site</h2>
+    <p>L’histoire du site commence en 2026, et plus précisément en octobre. À ce moment-là, une étudiante en deuxième année de BTS Services Informatiques aux Organisations, spécialité Solutions d’Infrastructure, Systèmes et Réseaux, décide de prendre en main ses révisions.</p>
+    <p>Elle décide alors de créer un site. N’ayant pas les compétences techniques pour le faire, puisqu’elle n’est pas en spécialité Solutions Logicielles et Applications Métiers (la deuxième spécialité du BTS SIO), elle demande à l’IA, et plus précisément à Claude, de lui faire son site. Les prompts sont très précis, car l’étudiante a une idée très précise du site qu’elle aimerait avoir.</p>
+    <p>Cette étudiante, qui s’appelle Aurélie Barsse, ou Ari Stophane quand elle écrit, décide de donner une identité visuelle à son site en créant un logo avec Gemini. Ari n’a pas non plus les compétences techniques pour le créer elle-même.</p>
+    <p>Stophane part ensuite à la recherche des cours à mettre en ligne et regarde le site d’une de ses camarades, dans la même spécialité qu’elle, pour trouver un peu plus d’inspiration.</p>
+    <p>Après plusieurs mois et plusieurs limites gratuites de Claude atteintes, Aurélie arrive enfin à faire le site qu’elle avait envie de faire. Celui-ci va être très utile pour les révisions du BTS blanc de décembre, pour Barsse et ses camarades. En effet, elle a transmis son site à sa promotion de deuxième année.</p>
+  </section>
+  <section class="carte retour">
+    <h2>Vos retours</h2>
+    <p>Barsse aimerait que ce site continue de s’améliorer. Alors, si vous avez des retours à faire, il ne faut surtout pas être timide. Comme le dit le proverbe chinois :</p>
+    <blockquote>« Celui qui pose une question est bête cinq minutes, celui qui n’en pose pas l’est toute sa vie. »</blockquote>
+    <p>Pour les retours, c’est la même idée. N’hésitez surtout pas à cliquer ci-dessous si vous voyez quelque chose qui manque, qui bugue ou autre. 🙂😉😊 Ce lien sert à ça.</p>
+    <span class="fleches" aria-hidden="true">👇🏻👇🏻👇🏻👇🏻</span>
+    <a class="formlien" href="https://framaforms.org/donnez-moi-votre-avis-sur-le-site-1791486610" target="_blank" rel="noopener">Cliquez ici pour accéder au formulaire.</a>
+    <span class="fleches" aria-hidden="true">👆🏻👆🏻👆🏻👆🏻</span>
+  </section>
+</main>
+<footer>made with ♥ et beaucoup de <code>sudo</code> · aucun paquet n’a été perdu pendant la fabrication</footer>
+<script>
+/* Fond « grille holographique 3D » : sol en perspective, lignes lumineuses, impulsions turquoise */
+(function(){
+var c=document.getElementById("bg"),x=c.getContext("2d"),R=document.documentElement,W,H,HZ,F,CX,pts=[],pls=[],last=0,t=0;
+var mq=matchMedia("(prefers-reduced-motion:reduce)");
+var COLS=12,ZMAX=16;
+function P(gx,z){return[CX+gx*F/z,HZ+F*.9/z]}
+function seg(a,b,col,al,w){x.strokeStyle="rgba("+col+","+al+")";x.lineWidth=w;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}
+function size(){var d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);HZ=H*.36;F=Math.max(W*.42,H*.62);draw()}
+function draw(){
+  var light=(R.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"))==="light";
+  var A=light?"13,148,136":"45,212,191",B=light?"37,99,235":"96,165,250",k=light?.8:1;
+  x.clearRect(0,0,W,H);
+  var g=x.createLinearGradient(0,HZ-90,0,HZ+90);g.addColorStop(0,"rgba("+B+",0)");g.addColorStop(.5,"rgba("+A+","+.22*k+")");g.addColorStop(1,"rgba("+B+",0)");x.fillStyle=g;x.fillRect(0,HZ-90,W,180);
+  CX=W/2+Math.sin(t*.25)*W*.04; /* léger balancement : effet de profondeur */
+  var i,z,off=(t*.6)%1;
+  for(i=-COLS;i<=COLS;i++)seg(P(i,.8),P(i,ZMAX),B,.3*k,1);
+  for(z=1;z<ZMAX;z++){var zz=z-off;if(zz<.8)continue;seg(P(-COLS,zz),P(COLS,zz),A,(.55*(1-zz/ZMAX)+.05)*k,1)}
+  /* plafond discret, en miroir */
+  for(i=-COLS;i<=COLS;i+=2){var a=P(i,3),b=P(i,ZMAX);seg([a[0],2*HZ-a[1]],[b[0],2*HZ-b[1]],B,.1*k,1)}
+  pts.forEach(function(p){
+    var z1,z2,q,r;
+    if(p.h){q=P(p.p,p.z);r=P(p.p-1.6*p.s,p.z)}else{z1=p.p;z2=z1+1.4;q=P(p.z,z1);r=P(p.z,z2)}
+    var gr=x.createLinearGradient(q[0],q[1],r[0],r[1]);gr.addColorStop(0,"rgba("+A+",1)");gr.addColorStop(1,"rgba("+A+",0)");
+    x.strokeStyle=gr;x.lineWidth=2.4;x.beginPath();x.moveTo(q[0],q[1]);x.lineTo(r[0],r[1]);x.stroke();
+  });
+  pls.forEach(function(p){
+    var z=p.z-off;if(z<1)return;var q=P(p.i,z),ray=(4+p.a*34)/Math.sqrt(z);
+    x.strokeStyle="rgba("+A+","+(1-p.a)*k+")";x.lineWidth=1.6;x.beginPath();x.ellipse(q[0],q[1],ray*1.8,ray*.7,0,0,7);x.stroke();
+    x.fillStyle="rgba("+A+","+(1-p.a)+")";x.beginPath();x.arc(q[0],q[1],2.6,0,7);x.fill();
+  });
+}
+function rnd(n){return Math.floor(Math.random()*(2*n+1))-n}
+function neuf(){return Math.random()<.5?{h:1,s:Math.random()<.5?1:-1,p:rnd(6),z:2+Math.random()*7,v:2+Math.random()*3}:{h:0,z:rnd(6),p:12+Math.random()*4,v:3+Math.random()*4}}
+for(var i=0;i<9;i++)pts.push(neuf());
+for(i=0;i<6;i++)pls.push({i:rnd(5),z:2+Math.floor(Math.random()*8),a:i/6});
+function calme(){return mq.matches||R.getAttribute("data-anim")==="off"}
+function loop(ts){
+  requestAnimationFrame(loop);if(ts-last<33)return;var dt=Math.min((ts-last)/1000,.1);last=ts;if(calme())return;t+=dt;
+  pts.forEach(function(p,n){if(p.h){p.p+=p.v*p.s*dt;if(Math.abs(p.p)>10)pts[n]=neuf()}else{p.p-=p.v*dt;if(p.p<.8)pts[n]=neuf()}});
+  pls.forEach(function(p){p.a+=dt*.55;if(p.a>=1){p.a=0;p.i=rnd(5);p.z=2+Math.floor(Math.random()*8)}});
+  draw();
+}
+window.BG={refresh:draw};
+addEventListener("resize",size);size();requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
